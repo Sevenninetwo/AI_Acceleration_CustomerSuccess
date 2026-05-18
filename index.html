@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Success AI Acceleration Playbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #ffffff;
+    color: #1a1a2e;
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .header {
+    padding: 56px 56px 44px;
+    border-bottom: 1px solid #e5e7eb;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .header-left { max-width: 700px; }
+  .header-eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #6366f1;
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-size: 36px;
+    font-weight: 700;
+    color: #111827;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  .header-sub {
+    font-size: 16px;
+    color: #6b7280;
+    line-height: 1.7;
+    max-width: 640px;
+  }
+
+  .header-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    margin-left: 40px;
+  }
+  .brand-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: #f3f4f6;
+    border: 2px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 700;
+    color: #6366f1;
+    overflow: hidden;
+  }
+  .brand-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .brand-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #374151;
+    text-align: center;
+    line-height: 1.3;
+  }
+  .brand-title {
+    font-size: 11px;
+    color: #9ca3af;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .controls {
+    padding: 24px 56px;
+    border-bottom: 1px solid #e5e7eb;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .filter-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #9ca3af;
+    margin-right: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    color: #6b7280;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .filter-btn:hover { background: #f3f4f6; border-color: #d1d5db; color: #374151; }
+  .filter-btn .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .filter-btn.active { background: #111827; color: #ffffff; border-color: #111827; }
+  .filter-btn.active .dot { box-shadow: 0 0 0 2px rgba(255,255,255,0.4); }
+
+  .legend {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .legend-label { font-size: 12px; font-weight: 600; color: #9ca3af; text-transform: uppercase; letter-spacing: 1px; margin-right: 4px; }
+  .legend-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #6b7280; }
+
+  main {
+    padding: 0 56px 80px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .table-header {
+    display: flex;
+    align-items: center;
+    padding: 28px 0 16px;
+  }
+  .table-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #9ca3af;
+  }
+  .count-badge {
+    display: inline-block;
+    background: #f3f4f6;
+    color: #6b7280;
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-left: 12px;
+  }
+
+  table { width: 100%; border-collapse: collapse; }
+
+  thead th {
+    text-align: left;
+    padding: 14px 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #9ca3af;
+    border-bottom: 2px solid #e5e7eb;
+    background: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  tbody tr { border-bottom: 1px solid #f3f4f6; transition: background 0.1s; }
+  tbody tr:hover { background: #f9fafb; }
+  tbody tr.hidden { display: none; }
+  tbody td { padding: 24px 20px; vertical-align: top; }
+
+  .fn-pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .fn-onboarding { background: #eef2ff; color: #4f46e5; }
+  .fn-health     { background: #ecfdf5; color: #047857; }
+  .fn-expansion  { background: #fffbeb; color: #b45309; }
+  .fn-review     { background: #f5f3ff; color: #7c3aed; }
+  .fn-renewal    { background: #fdf2f8; color: #db2777; }
+
+  .problem-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #111827;
+    line-height: 1.5;
+  }
+
+  .solution-wrap { font-size: 14px; color: #4b5563; line-height: 1.75; }
+  .solution-name {
+    font-weight: 600;
+    color: #111827;
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+  .solution-bullets {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .solution-bullets li {
+    padding-left: 16px;
+    position: relative;
+    margin-bottom: 4px;
+    font-size: 13px;
+    color: #4b5563;
+    line-height: 1.65;
+  }
+  .solution-bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #d1d5db;
+  }
+
+  .hitl-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #dc2626;
+    background: #fef2f2;
+    border-radius: 6px;
+    padding: 4px 10px;
+    margin-top: 10px;
+  }
+
+  .loop-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #0e7490;
+    background: #ecfeff;
+    border-radius: 6px;
+    padding: 4px 10px;
+    margin-top: 10px;
+  }
+
+  .stack-group { margin-bottom: 10px; }
+  .stack-group:last-child { margin-bottom: 0; }
+  .stack-cat {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #9ca3af;
+    margin-bottom: 5px;
+  }
+  .tag {
+    display: inline-block;
+    border-radius: 6px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    margin: 2px 4px 2px 0;
+    white-space: nowrap;
+  }
+  .tag.brain     { background: #eef2ff; color: #4338ca; }
+  .tag.interface { background: #ecfeff; color: #0e7490; }
+  .tag.connector { background: #ecfdf5; color: #047857; }
+  .tag.data      { background: #fffbeb; color: #92400e; }
+
+  .metrics-group { display: flex; flex-direction: column; gap: 12px; }
+  .metric-block { padding-left: 12px; border-left: 3px solid #e5e7eb; }
+  .metric-type {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .metric-type.leading { color: #059669; }
+  .metric-type.revenue { color: #4f46e5; }
+  .metric-block strong {
+    display: block;
+    color: #111827;
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 1px;
+  }
+  .metric-block span { color: #6b7280; font-size: 12px; }
+
+  .empty-state { display: none; text-align: center; padding: 80px; color: #9ca3af; font-size: 15px; }
+  .empty-state.visible { display: block; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <div class="header-eyebrow">AI Acceleration Playbook</div>
+    <h1>Customer Success, Transformed by AI</h1>
+    <p class="header-sub">AI workflows across the post-sale lifecycle, from onboarding to expansion to renewal. Every output goes through a CSM before it reaches the customer (human-in-the-loop). Every metric ties back to revenue for performance clarity.</p>
+  </div>
+  <div class="header-brand">
+    <div class="brand-avatar"><img src="AIA_Mktg_Profile.jpg"></div>
+    <div class="brand-name">Francis Foo</div>
+    <div class="brand-title">AI Transformation &<br>GTM Leadership</div>
+  </div>
+</div>
+
+<div class="controls">
+  <div class="filter-row">
+    <span class="filter-label">Stage</span>
+    <button class="filter-btn active" onclick="filterStage('all', this)">All</button>
+    <button class="filter-btn" onclick="filterStage('onboarding', this)"><span class="dot" style="background:#4f46e5"></span>Onboarding</button>
+    <button class="filter-btn" onclick="filterStage('health', this)"><span class="dot" style="background:#047857"></span>Health & Retention</button>
+    <button class="filter-btn" onclick="filterStage('expansion', this)"><span class="dot" style="background:#b45309"></span>Expansion</button>
+    <button class="filter-btn" onclick="filterStage('review', this)"><span class="dot" style="background:#7c3aed"></span>Business Reviews</button>
+    <button class="filter-btn" onclick="filterStage('renewal', this)"><span class="dot" style="background:#db2777"></span>Renewal & Advocacy</button>
+  </div>
+  <div class="legend">
+    <span class="legend-label">Stack</span>
+    <div class="legend-item"><span class="tag brain">Brain</span> AI reasoning</div>
+    <div class="legend-item"><span class="tag interface">Interface</span> CSM reviews here first</div>
+    <div class="legend-item"><span class="tag connector">Connector</span> Automation glue</div>
+    <div class="legend-item"><span class="tag data">Data</span> Input source (max 2 per workflow)</div>
+  </div>
+</div>
+
+<main>
+  <div class="table-header">
+    <span class="table-title">Workflows</span>
+    <span class="count-badge" id="countBadge">10 workflows</span>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:11%">Stage</th>
+        <th style="width:17%">Problem</th>
+        <th style="width:27%">AI Solution</th>
+        <th style="width:25%">Tool Stack</th>
+        <th style="width:20%">Success Metrics</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody">
+
+      <!-- ONBOARDING 1 -->
+      <tr data-stage="onboarding">
+        <td><span class="fn-pill fn-onboarding">Onboarding</span></td>
+        <td><div class="problem-title">Every customer gets the same onboarding plan regardless of size or complexity</div></td>
+        <td>
+          <div class="solution-wrap">
+            <div class="solution-name">Adaptive Onboarding Planner</div>
+            <ul class="solution-bullets">
+              <li>When a deal closes, Claude reads the contract details and customer profile from the CRM</li>
+              <li>Generates a custom onboarding plan with milestones, owners, and a timeline based on the customer's size and setup complexity</li>
+              <li>Plan drops into Notion for the CSM to review and adjust before sharing with the customer</li>
+            </ul>
+            <div class="hitl-badge">&#9888; CSM reviews plan before customer sees it</div>
+          </div>
+        </td>
+        <td>
+          <div class="stack-group"><div class="stack-cat">Brain</div><span class="tag brain">Claude API</span></div>
+          <div class="stack-group"><div class="stack-cat">Interface</div><span class="tag interface">Notion</span><span class="tag interface">Slack</span></div>
+          <div class="stack-group"><div class="stack-cat">Connector</div><span class="tag connector">Zapier</span></div>
+          <div class="stack-group"><div class="stack-cat">Data</div><span class="tag data">CRM deal data</span><span class="tag data">Product analytics</span></div>
+        </td>
+        <td>
+          <div class="metrics-group">
+            <div class="metric-block"><div class="metric-type leading">Leading</div><strong>Time-to-Value (TTV)</strong><span>Days from contract signed to first meaningful product usage</span></div>
+            <div class="metric-block"><div class="metric-type revenue">Revenue</div><strong>Gross Retention Rate (GRR)</strong><span>Faster TTV correlates directly with lower early-stage churn</span></div>
+          </div>
+        </td>
+      </tr>
+
+      <!-- ONBOARDING 2 -->
+      <tr data-stage="onboarding">
+        <td><span class="fn-pill fn-onboarding">Onboarding</span></td>
+        <td><div class="problem-title">Onboarding stalls silently and CSMs don't find out until the customer is frustrated</div></td>
+        <td>
+          <div class="solution-wrap">
+            <div class="solution-name">Onboarding Stall Detector</div>
+            <ul class="solution-bullets">
+              <li>Tracks milestone completion against the plan. When a customer misses a step by 3+ days, Claude sends a Slack alert to the CSM</li>
+              <li>Alert includes a likely reason for the stall and a draft follow-up email the CSM can edit and send</li>
+            </ul>
+            <div class="hitl-badge">&#9888; CSM edits and sends all follow-ups</div>
+          </div>
+        </td>
+        <td>
+          <div class="stack-group"><div class="stack-cat">Brain</div><span class="tag brain">Claude API</span></div>
+          <div class="stack-group"><div class="stack-cat">Interface</div><span class="tag interface">Slack</span></div>
+          <div class="stack-group"><div class="stack-cat">Connector</div><span class="tag connector">Zapier</span></div>
+          <div class="stack-group"><div class="stack-cat">Data</div><span class="tag data">CRM activity log</span><span class="tag data">Product analytics</span></div>
+        </td>
+        <td>
+          <div class="metrics-group">
+            <div class="metric-block"><div class="metric-type leading">Leading</div><strong>Onboarding completion rate</strong><span>% of customers finishing onboarding within target window</span></div>
+            <div class="metric-block"><div class="metric-type revenue">Revenue</div><strong>GRR impact</strong><span>Stalled onboarding is the #1 predictor of first-year churn</span></div>
+          </div>
+        </td>
+      </tr>
+
+      <!-- HEALTH 1 -->
+      <tr data-stage="health">
+        <td><span class="fn-pill fn-health">Health & Retention</span></td>
+        <td><div class="problem-title">Health scores flag churn too late because they're based on snapshots, not trends</div></td>
+        <td>
+          <div class="solution-wrap">
+            <div class="solution-name">Predictive Health Score</div>
+            <ul class="solution-bullets">
+              <li>Claude combines product usage trends (login frequency, feature adoption, week-over-week trajectory) with CRM relationship data (last CSM touchpoint, open tickets, NPS)</li>
+              <li>Scores are trend-based: an account declining 8% per week gets flagged even if absolute usage is still high</li>
+              <li>Weekly digest to each CSM in Slack: accounts trending red, recovering, and newly at risk</li>
+            </ul>
+          </div>
+        </td>
+        <td>
+          <div class="stack-group"><div class="stack-cat">Brain</div><span class="tag brain">Claude API</span></div>
+          <div class="stack-group"><div class="stack-cat">Interface</div><span class="tag interface">Slack</span><span class="tag interface">CRM</span></div>
+          <div class="stack-group"><div class="stack-cat">Connector</div><span class="tag connector">Zapier</span></div>
+          <div class="stack-group"><div class="stack-cat">Data</div><span class="tag data">Product analytics</span><span class="tag data">CRM account data</span></div>
+        </td>
+        <td>
+          <div class="metrics-group">
+            <div class="metric-block"><div class="metric-type leading">Leading</div><strong>Early warning lead time</strong><span>Days of advance notice before a churn event</span></div>
+            <div class="metric-block"><div class="metric-type revenue">Revenue</div><strong>Gross Retention Rate (GRR)</strong><span>% of ARR retained excluding expansion, quarterly</span></div>
+          </div>
+        </td>
+      </tr>
+
+      <!-- HEALTH 2 -->
+      <tr data-stage="health">
+        <td><span class="fn-pill fn-health">Health & Retention</span></td>
+        <td><div class="problem-title">Support tickets are resolved individually but the patterns across them are invisible</div></td>
+        <td>
+          <div class="solution-wrap">
+            <div class="solution-name">Support Pattern Analyzer</div>
+            <ul class="solution-bullets">
+              <li>Claude reads ticket history per account weekly, groups them by theme (bug, confusion, performance, feature request), and tracks frequency</li>
+              <li>Flags accounts where volume is spiking or the same issue keeps recurring across users</li>
+              <li>Outputs a brief to the CSM in Slack that feeds directly into the health score</li>
+            </ul>
+          </div>
+        </td>
+        <td>
+          <div class="stack-group"><div class="stack-cat">Brain</div><span class="tag brain">Claude API</span></div>
+          <div class="stack-group"><div class="stack-cat">Interface</div><span class="tag interface">Slack</span></div>
+          <div class="stack-group"><div class="stack-cat">Connector</div><span class="tag connector">Zapier</span></div>
+          <div class="stack-group"><div class="stack-cat">Data</div><span class="tag data">CRM account data</span><span class="tag data">Product analytics</span></div>
+        </td>
+        <td>
+          <div class="metrics-group">
+            <div class="metric-block"><div class="metric-type leading">Leading</div><strong>Recurring issue detection rate</strong><span>% of pattern issues caught before customer escalation</span></div>
+            <div class="metric-block"><div class="metric-type revenue">Revenue</div><strong>GRR impact</strong><span>Unresolved recurring issues are a top 3 driver of downgrades</span></div>
+          </div>
+        </td>
+      </tr>
+
+      <!-- EXPANSION 1 -->
+      <tr data-stage="expansion">
+        <td><span class="fn-pill fn-expansion">Expansion</span></td>
+        <td><div class="problem-title">Upsell signals exist in the data but CSMs don't know how to spot or act on them</div></td>
+        <td>
+          <div class="solution-wrap">
+            <div class="solution-name">Expansion Signal Detector</div>
+            <ul class="solution-bullets">
+              <li>Claude monitors for expansion triggers: hitting seat limits, new departments logging in, usage approaching plan caps</li>
+              <li>When a trigger fires, it generates a talk track and drops it into Slack for the CSM to review</li>
+              <li>CSM qualifies the opportunity and hands off to the account executive when ready</li>
+            </ul>
+            <div class="hitl-badge">&#9888; CSM qualifies before any customer outreach</div>
+          </div>
+        </td>
+        <td>
+          <div class="stack-group"><div class="stack-cat">Brain</div><span class="tag brain">Claude API</span></div>
+          <div class="stack-group"><div class="stack-cat">Interface</div><span class="tag interface">Slack</span><span class="tag interface">CRM</span></div>
+          <div class="stack-group"><div class="stack-cat">Connector</div><span class="tag connector">Zapier</span></div>
+          <div class="stack-group"><div class="stack-cat">Data</div><span class="tag data">Product analytics</span><span class="tag data">CRM account data</span></div>
+        </td>
+        <td>
+          <div class="metrics-group">
+            <div class="metric-block"><div class="metric-type leading">Leading</div><strong>Expansion pipeline created</strong><span>$ in qualified upsell/cross-sell opportunities per quarter</span></div>
+            <div class="metric-block"><div class="metric-type revenue">Revenue</div><strong>Net Revenue Retention (NRR)</strong><span>% of ARR retained including expansion, quarterly</span></div>
+          </div>
+        </td>
+      </tr>
+
+      <!-- EXPANSION 2 -->
+      <tr data-stage="expansion">
+        <td><span class="fn-pill fn-expansion">Expansion</span></td>
+        <td><div class="problem-title">Usage data exists but nobody translates it into a dollar value the customer's exec team cares about</div></td>
+        <td>
+          <div class="solution-wrap">
+            <div class="solution-name">Usage-to-Value Translator</div>
+            <ul class="solution-bullets">
+              <li>Claude takes product usage data (workflows run, time saved, errors prevented) and converts it into business impact: hours saved, cost avoided, revenue enabled</li>
+              <li>Outputs a one-page value summary the CSM reviews before sharing with the customer's executive sponsor</li>
+              <li>Used to anchor renewal and expansion conversations in hard numbers, not feature lists</li>
+            </ul>
+            <div class="hitl-badge">&#9888; CSM reviews value summary before sharing</div>
+          </div>
+        </td>
+        <td>
+          <div class="stack-group"><div class="stack-cat">Brain</div><span class="tag brain">Claude API</span></div>
+          <div class="stack-group"><div class="stack-cat">Interface</div><span class="tag interface">Notion</span><span class="tag interface">Slack</span></div>
+          <div class="stack-group"><div class="stack-cat">Connector</div><span class="tag connector">Zapier</span></div>
+          <div class="stack-group"><div class="stack-cat">Data</div><span class="tag data">Product analytics</span><span class="tag data">CRM contract data</span></div>
+        </td>
+        <td>
+          <div class="metrics-group">
+            <div class="metric-block"><div class="metric-type leading">Leading</div><strong>Exec engagement rate</strong><span>% of value summaries that generate an exec-level meeting</span></div>
+            <div class="metric-block"><div class="metric-type revenue">Revenue</div><strong>NRR impact</strong><span>Accounts with exec engagement expand at 2-3x the rate of those without</span></div>
+          </div>
+        </td>
+      </tr>
+
+      <!-- REVIEW 1 -->
+      <tr data-stage="review">
+        <td><span class="fn-pill fn-review">Business Reviews</span></td>
+        <td><div class="problem-title">QBR prep takes hours and the result is a backward-looking slideshow</div></td>
+        <td>
+          <div class="solution-wrap">
+            <div class="solution-name">QBR Brief Generator</div>
+            <ul class="solution-bullets">
+              <li>Claude pulls the last 90 days of account data from CRM and product analytics</li>
+              <li>Generates a structured brief: wins to celebrate, risks to address, a usage-to-value summary, and a proposed next-quarter plan</li>
+              <li>CSM reviews and customizes in 15 minutes instead of building from scratch</li>
+            </ul>
+            <div class="hitl-badge">&#9888; CSM owns the final deck and presentation</div>
+          </div>
+        </td>
+        <td>
+          <div class="stack-group"><div class="stack-cat">Brain</div><span class="tag brain">Claude API</span></div>
+          <div class="stack-group"><div class="stack-cat">Interface</div><span class="tag interface">Notion</span><span class="tag interface">Slack</span></div>
+          <div class="stack-group"><div class="stack-cat">Connector</div><span class="tag connector">Zapier</span></div>
+          <div class="stack-group"><div class="stack-cat">Data</div><span class="tag data">CRM account data</span><span class="tag data">Product analytics</span></div>
+        </td>
+        <td>
+          <div class="metrics-group">
+            <div class="metric-block"><div class="metric-type leading">Leading</div><strong>QBR action completion rate</strong><span>% of agreed next steps completed by next review</span></div>
+            <div class="metric-block"><div class="metric-type revenue">Revenue</div><strong>NRR impact</strong><span>Accounts with completed QBR actions retain and expand at higher rates</span></div>
+          </div>
+        </td>
+      </tr>
+
+      <!-- REVIEW 2 -->
+      <tr data-stage="review">
+        <td><span class="fn-pill fn-review">Business Reviews</span></td>
+        <td><div class="problem-title">QBR commitments get made but never tracked - they're forgotten by next quarter</div></td>
+        <td>
+          <div class="solution-wrap">
+            <div class="solution-name">Post-QBR Action Plan Generator</div>
+            <ul class="solution-bullets">
+              <li>CSM pastes meeting notes or a call transcript into Claude</li>
+              <li>Claude extracts every commitment made, assigns owners, deadlines, and success criteria</li>
+              <li>Action plan drops into Notion with automatic 30-day and 60-day check-in reminders via Slack</li>
+            </ul>
+            <div class="loop-badge">&#8629; Feeds into next QBR's progress report</div>
+          </div>
+        </td>
+        <td>
+          <div class="stack-group"><div class="stack-cat">Brain</div><span class="tag brain">Claude API</span></div>
+          <div class="stack-group"><div class="stack-cat">Interface</div><span class="tag interface">Notion</span><span class="tag interface">Slack</span></div>
+          <div class="stack-group"><div class="stack-cat">Connector</div><span class="tag connector">Zapier</span></div>
+          <div class="stack-group"><div class="stack-cat">Data</div><span class="tag data">CRM account data</span><span class="tag data">Meeting notes / transcript</span></div>
+        </td>
+        <td>
+          <div class="metrics-group">
+            <div class="metric-block"><div class="metric-type leading">Leading</div><strong>Action item completion rate</strong><span>% of commitments delivered by next quarter</span></div>
+            <div class="metric-block"><div class="metric-type revenue">Revenue</div><strong>GRR impact</strong><span>Broken commitments are a leading indicator of non-renewal</span></div>
+          </div>
+        </td>
+      </tr>
+
+      <!-- RENEWAL 1 -->
+      <tr data-stage="renewal">
+        <td><span class="fn-pill fn-renewal">Renewal & Advocacy</span></td>
+        <td><div class="problem-title">Renewal risk surfaces 30 days out instead of 180</div></td>
+        <td>
+          <div class="solution-wrap">
+            <div class="solution-name">Renewal Risk Radar</div>
+            <ul class="solution-bullets">
+              <li>Starting 180 days before renewal, Claude runs a weekly risk check: health score trajectory, champion still at the account, usage trend direction</li>
+              <li>Tags each renewal as green (auto-renew likely), yellow (needs outreach), or red (active save required)</li>
+              <li>For yellow and red, generates a save plan with who to contact and what value story to lead with - dropped into Slack for CSM review</li>
+            </ul>
+            <div class="hitl-badge">&#9888; CSM owns all save conversations</div>
+          </div>
+        </td>
+        <td>
+          <div class="stack-group"><div class="stack-cat">Brain</div><span class="tag brain">Claude API</span></div>
+          <div class="stack-group"><div class="stack-cat">Interface</div><span class="tag interface">Slack</span><span class="tag interface">CRM</span></div>
+          <div class="stack-group"><div class="stack-cat">Connector</div><span class="tag connector">Zapier</span></div>
+          <div class="stack-group"><div class="stack-cat">Data</div><span class="tag data">CRM account data</span><span class="tag data">Product analytics</span></div>
+        </td>
+        <td>
+          <div class="metrics-group">
+            <div class="metric-block"><div class="metric-type leading">Leading</div><strong>At-risk detection lead time</strong><span>Days of advance warning before renewal date</span></div>
+            <div class="metric-block"><div class="metric-type revenue">Revenue</div><strong>Gross Retention Rate (GRR)</strong><span>% of ARR renewed on time, quarterly</span></div>
+          </div>
+        </td>
+      </tr>
+
+      <!-- RENEWAL 2 -->
+      <tr data-stage="renewal">
+        <td><span class="fn-pill fn-renewal">Renewal & Advocacy</span></td>
+        <td><div class="problem-title">Happy customers aren't being turned into references, case studies, or public advocates</div></td>
+        <td>
+          <div class="solution-wrap">
+            <div class="solution-name">Advocacy Pipeline Builder</div>
+            <ul class="solution-bullets">
+              <li>Claude identifies advocacy-ready accounts: high health score, recent expansion, strong product usage</li>
+              <li>Matches each account to the right ask (case study, G2 review, conference speaking, reference call) based on their profile</li>
+              <li>Generates a personalized ask email that drops into Slack for the CSM to review and send</li>
+            </ul>
+            <div class="hitl-badge">&#9888; CSM personalizes and sends all asks</div>
+          </div>
+        </td>
+        <td>
+          <div class="stack-group"><div class="stack-cat">Brain</div><span class="tag brain">Claude API</span></div>
+          <div class="stack-group"><div class="stack-cat">Interface</div><span class="tag interface">Slack</span><span class="tag interface">Notion</span></div>
+          <div class="stack-group"><div class="stack-cat">Connector</div><span class="tag connector">Zapier</span></div>
+          <div class="stack-group"><div class="stack-cat">Data</div><span class="tag data">CRM account data</span><span class="tag data">Product analytics</span></div>
+        </td>
+        <td>
+          <div class="metrics-group">
+            <div class="metric-block"><div class="metric-type leading">Leading</div><strong>Advocacy conversion rate</strong><span>% of asks that result in a case study, review, or reference</span></div>
+            <div class="metric-block"><div class="metric-type revenue">Revenue</div><strong>NRR impact</strong><span>Advocacy accounts renew at 95%+ and expand faster than non-advocates</span></div>
+          </div>
+        </td>
+      </tr>
+
+    </tbody>
+  </table>
+  <div class="empty-state" id="emptyState">No workflows match this filter.</div>
+</main>
+
+<script>
+  function filterStage(stage, clickedBtn) {
+    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+    clickedBtn.classList.add('active');
+    const rows = document.querySelectorAll('#tableBody tr');
+    let visible = 0;
+    rows.forEach(row => {
+      const match = stage === 'all' || row.dataset.stage === stage;
+      row.classList.toggle('hidden', !match);
+      if (match) visible++;
+    });
+    document.getElementById('emptyState').classList.toggle('visible', visible === 0);
+    document.getElementById('countBadge').textContent = visible + (visible === 1 ? ' workflow' : ' workflows');
+  }
+</script>
+</body>
+</html>
