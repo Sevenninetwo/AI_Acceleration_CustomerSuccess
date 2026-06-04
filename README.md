@@ -8,7 +8,7 @@ An interactive table mapping 10 customer success workflows to specific AI soluti
 
 ## Live Site
 
-👉 [View the live playbook](https://your-subdomain.netlify.app)
+👉 [View the live playbook](https://ai-acceleration-customersuccess.netlify.app/)
 
 ## Workflows Covered
 
